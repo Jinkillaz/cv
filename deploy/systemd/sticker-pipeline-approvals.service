@@ -1,0 +1,8 @@
+[Unit]
+Description=Process human-approved sticker numbers and upload to Etsy
+
+[Service]
+Type=oneshot
+WorkingDirectory=/workspace/cv
+EnvironmentFile=/workspace/cv/.env
+ExecStart=/workspace/cv/.venv/bin/python -m sticker_pipeline process-approvals

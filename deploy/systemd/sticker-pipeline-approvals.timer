@@ -1,0 +1,10 @@
+[Unit]
+Description=Poll for sticker approval replies every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+Unit=sticker-pipeline-approvals.service
+
+[Install]
+WantedBy=timers.target

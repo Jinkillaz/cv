@@ -1,0 +1,6 @@
+# Run generation at midnight Eastern Time every day.
+CRON_TZ=America/New_York
+0 0 * * * cd /workspace/cv && . .venv/bin/activate && python -m sticker_pipeline run-daily >> logs/daily.log 2>&1
+
+# Poll every 15 minutes for human approval replies and upload approved images to Etsy.
+*/15 * * * * cd /workspace/cv && . .venv/bin/activate && python -m sticker_pipeline process-approvals >> logs/approvals.log 2>&1

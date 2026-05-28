@@ -1,0 +1,10 @@
+[Unit]
+Description=Run sticker pipeline daily at midnight Eastern Time
+
+[Timer]
+OnCalendar=America/New_York *-*-* 00:00:00
+Persistent=true
+Unit=sticker-pipeline-daily.service
+
+[Install]
+WantedBy=timers.target

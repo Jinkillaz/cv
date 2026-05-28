@@ -1,0 +1,8 @@
+[Unit]
+Description=Generate daily anime-inspired chibi sticker proofs
+
+[Service]
+Type=oneshot
+WorkingDirectory=/workspace/cv
+EnvironmentFile=/workspace/cv/.env
+ExecStart=/workspace/cv/.venv/bin/python -m sticker_pipeline run-daily
